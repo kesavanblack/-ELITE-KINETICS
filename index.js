@@ -310,4 +310,35 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // ── 9. LAZY LOAD HERO BACKGROUND VIDEO ──
+  const heroVideo = document.querySelector('#hero video');
+  if (heroVideo) {
+    const startVideoLoad = () => {
+      const src = heroVideo.getAttribute('data-src');
+      if (src) {
+        heroVideo.src = src;
+        heroVideo.load();
+        // Play the video and catch autoplay blocks
+        heroVideo.play().catch(err => {
+          console.warn('Autoplay prevented. Retrying on user interaction:', err);
+          // Fallback trigger on first touch/click if browser blocks autoplay
+          const forcePlay = () => {
+            heroVideo.play();
+            document.removeEventListener('click', forcePlay);
+            document.removeEventListener('touchstart', forcePlay);
+          };
+          document.addEventListener('click', forcePlay);
+          document.addEventListener('touchstart', forcePlay);
+        });
+      }
+    };
+
+    // Load video after page is fully loaded to prevent network competition
+    if (document.readyState === 'complete') {
+      startVideoLoad();
+    } else {
+      window.addEventListener('load', startVideoLoad);
+    }
+  }
 });
