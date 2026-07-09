@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffffff;
+    color: #0F0F0F;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-[#00B4FF] text-white font-semibold font-body px-7 py-3 rounded-full
+           transition-all duration-300 hover:bg-[#0090CC] hover:shadow-lg hover:shadow-blue-300/40 hover:-translate-y-0.5 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-[#F5C542] text-[#0F0F0F] font-semibold font-body px-7 py-3 rounded-full
+           transition-all duration-300 hover:bg-[#D4A820] hover:shadow-lg hover:shadow-yellow-300/40 hover:-translate-y-0.5 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-[#00B4FF] text-[#00B4FF] font-semibold font-body px-7 py-3 rounded-full
+           transition-all duration-300 hover:bg-[#00B4FF] hover:text-white hover:-translate-y-0.5 active:scale-95;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center gap-2 bg-[#25D366] text-white font-semibold font-body px-7 py-3 rounded-full
+           transition-all duration-300 hover:bg-[#1da851] hover:shadow-lg hover:shadow-green-400/40 hover:-translate-y-0.5 active:scale-95;
+  }
+
+  .section-title {
+    @apply font-heading text-5xl md:text-6xl lg:text-7xl text-[#0F0F0F] leading-none tracking-wide;
+  }
+
+  .section-subtitle {
+    @apply font-body text-base md:text-lg text-gray-600 leading-relaxed max-w-2xl;
+  }
+
+  .accent-blue {
+    @apply text-[#00B4FF];
+  }
+
+  .accent-gold {
+    @apply text-[#F5C542];
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  .section-padding {
+    @apply py-20 px-4 md:px-8 lg:px-16;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .gold-bar {
+    @apply inline-block w-16 h-1 bg-[#F5C542] rounded-full;
+  }
+
+  .blue-bar {
+    @apply inline-block w-16 h-1 bg-[#00B4FF] rounded-full;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #00B4FF;
+  border-radius: 3px;
+}
+
+/* Ticker animation */
+.ticker-wrap {
+  overflow: hidden;
+}
+.ticker-inner {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Hero gradient overlay */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.80) 0%,
+    rgba(0, 0, 0, 0.55) 60%,
+    rgba(0, 180, 255, 0.15) 100%
+  );
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Gradient text */
+.gradient-text-blue {
+  background: linear-gradient(135deg, #00B4FF, #0090CC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #F5C542, #D4A820);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════
+   3D & SCROLL ANIMATION UTILITIES
+═══════════════════════════════════════ */
+
+/* Floating animation for stat/badge cards */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+.float-anim        { animation: floatY 4s ease-in-out infinite; }
+.float-anim-delay  { animation: floatY 4s ease-in-out infinite 1.5s; }
+
+/* 3D card depth shadow upgrade */
+.card-3d-shadow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-3d-shadow:hover {
+  box-shadow:
+    0 24px 60px rgba(0, 180, 255, 0.18),
+    0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Pulse ring for floating WhatsApp */
+@keyframes pulseRing {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.pulse-ring {
+  position: relative;
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: #25D366;
+  animation: pulseRing 2s ease-out infinite;
+  z-index: -1;
+}
+
+/* Shimmer pass on gold/blue accent elements */
+@keyframes shimmer {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+
+/* Preserve 3D for tilt cards */
+.tilt-wrapper {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
