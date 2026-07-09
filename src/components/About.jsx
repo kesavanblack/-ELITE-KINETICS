@@ -37,7 +37,7 @@ export default function About() {
                 
                 {/* Trainer Image */}
                 <img
-                  src="/trainer.png"
+                  src={`${import.meta.env.BASE_URL}trainer.png`}
                   alt="Elite Kinetics Trainer"
                   className="relative z-10 w-auto h-full max-h-[500px] object-contain object-bottom transition-transform duration-500 hover:scale-105"
                 />

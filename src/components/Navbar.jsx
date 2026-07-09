@@ -39,7 +39,7 @@ export default function Navbar() {
           {/* Logo */}
           <a href="#hero" className="flex items-center group">
             <img
-              src="/logo/logo.png"
+              src={`${import.meta.env.BASE_URL}logo/logo.png`}
               alt="Elite Kinetics Logo"
               className="h-14 md:h-16 w-auto object-contain transition-opacity group-hover:opacity-80 drop-shadow-md"
             />

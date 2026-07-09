@@ -4,9 +4,9 @@ import { ChevronLeft, ChevronRight, X, MessageSquare, Star, ZoomIn } from 'lucid
 
 // ── Your 3 WhatsApp review images ──
 const reviewImages = [
-  { src: '/review/img1.jpeg', alt: 'Client Feedback 1' },
-  { src: '/review/img2.jpeg', alt: 'Client Feedback 2' },
-  { src: '/review/img3.jpeg', alt: 'Client Feedback 3' },
+  { src: `${import.meta.env.BASE_URL}review/img1.jpeg`, alt: 'Client Feedback 1' },
+  { src: `${import.meta.env.BASE_URL}review/img2.jpeg`, alt: 'Client Feedback 2' },
+  { src: `${import.meta.env.BASE_URL}review/img3.jpeg`, alt: 'Client Feedback 3' },
 ]
 
 const stats = [
