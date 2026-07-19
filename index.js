@@ -341,4 +341,18 @@ document.addEventListener('DOMContentLoaded', () => {
       window.addEventListener('load', startVideoLoad);
     }
   }
+
+  // ── 10. FLOATING WHATSAPP BUTTON SCROLL REVEAL ──
+  const whatsappFloat = document.querySelector('.whatsapp-float');
+  if (whatsappFloat) {
+    const handleWhatsappScroll = () => {
+      if (window.scrollY > 300) {
+        whatsappFloat.classList.add('show');
+      } else {
+        whatsappFloat.classList.remove('show');
+      }
+    };
+    window.addEventListener('scroll', handleWhatsappScroll);
+    handleWhatsappScroll(); // Initial check
+  }
 });
